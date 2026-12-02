@@ -117,22 +117,27 @@ mod tests {
         .unwrap();
         assert_eq!(w.watched, 1);
 
+        // macOS (FSEvents) can report the just-created folder after the watcher starts, so let
+        // that settle and count only what happens from here on.
+        std::thread::sleep(Duration::from_millis(1500));
+        let base = hits.load(Ordering::SeqCst);
+
         // Junk must not fire.
         std::fs::write(songs.join("._junk.pro"), b"x").unwrap();
         std::fs::write(dir.path().join(".DS_Store"), b"x").unwrap();
         std::thread::sleep(Duration::from_millis(1200));
-        assert_eq!(hits.load(Ordering::SeqCst), 0, "junk files must be ignored");
+        assert_eq!(hits.load(Ordering::SeqCst), base, "junk files must be ignored");
 
         // A burst of real files fires once.
         for i in 0..5 {
             std::fs::write(songs.join(format!("song{i}.pro")), b"x").unwrap();
         }
-        assert!(wait_for(&hits, 1, 5), "adding .pro files should fire");
+        assert!(wait_for(&hits, base + 1, 5), "adding .pro files should fire");
         std::thread::sleep(Duration::from_millis(1000));
-        assert_eq!(hits.load(Ordering::SeqCst), 1, "a burst should coalesce into one callback");
+        assert_eq!(hits.load(Ordering::SeqCst), base + 1, "a burst should coalesce into one callback");
 
         // Deleting fires again.
         std::fs::remove_file(songs.join("song0.pro")).unwrap();
-        assert!(wait_for(&hits, 2, 5), "deleting a .pro file should fire");
+        assert!(wait_for(&hits, base + 2, 5), "deleting a .pro file should fire");
     }
 }
