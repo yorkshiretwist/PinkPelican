@@ -20,11 +20,11 @@ appear on.
 
 ## Getting started
 
-1. **Download the app for your computer** from the latest build on the
-   [Actions page](../../actions/workflows/build.yml) (open the newest run and download
-   `PinkPelican-windows`, `PinkPelican-macos` or `PinkPelican-linux` from the Artifacts section).
-2. **Unzip it** into a folder you can write to, such as your Documents folder.
-3. **Open it.** On Windows, double-click `PinkPelican.exe`.
+1. **Download the app for your computer** from the [latest release](../../releases/latest):
+   `PinkPelican-windows.exe`, `PinkPelican-macos.tar.gz` or `PinkPelican-linux.tar.gz`.
+2. **Put it in a folder you can write to**, such as your Documents folder. On macOS and Linux, extract the
+   `.tar.gz` file first.
+3. **Open it.** On Windows, double-click `PinkPelican-windows.exe`.
 4. **Pick your library.** The first time, PinkPelican asks for your ProPresenter library folder: the folder that
    contains your `.pro` files (usually called `Libraries`). Choose it once and you're done.
 5. **Start typing.** Press **Ctrl + K** at any time to jump back to the search box.
