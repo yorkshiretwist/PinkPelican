@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PinkPelican</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="row1">
+      <div class="logo" aria-hidden="true">P</div>
+      <label class="sf">
+        <span class="ico" data-icon="search"></span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search titles and lyrics" aria-label="Search titles and lyrics">
+        <kbd id="kbd">Ctrl K</kbd>
+      </label>
+      <button class="ib" id="open-settings" aria-label="Settings"><span class="ico" data-icon="settings"></span></button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </header>
+  <main class="main">
+    <section class="mid" id="results" aria-label="Results"></section>
+    <section class="pv" id="preview" aria-label="Preview"></section>
+  </main>
+  <footer class="stt"><span id="st-left"></span><span id="st-right"></span></footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-label="Settings" id="dlg"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "pinkpelican",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fast title and lyrics search for ProPresenter library files",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle",
+    "release": "tauri build --no-bundle && node scripts/dist.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
