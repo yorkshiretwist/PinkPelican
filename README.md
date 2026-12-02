@@ -47,3 +47,9 @@ and keeps its `settings.json` beside the debug executable in `src-tauri/target/d
 
 - Inserting a song into a ProPresenter service through its network API (unverified; see project notes).
 - Code signing and macOS notarisation (unsigned apps trigger an OS warning on first run).
+
+## CI
+
+`.github/workflows/build.yml` builds the app for Windows, Linux and macOS on every push to `main`
+and uploads each as a workflow artifact (`PinkPelican-windows`, `-linux`, `-macos`).
+The macOS build is a bare unsigned executable, not a `.app` bundle.
