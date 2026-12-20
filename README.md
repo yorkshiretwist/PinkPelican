@@ -35,8 +35,28 @@ appear on.
   computer, copy the app and that file together.
 - Windows needs the WebView2 runtime. It is already included with Windows 11 and up-to-date Windows 10.
 - The app is not yet code-signed, so Windows or macOS may show a "unknown publisher" warning the first time you
-  open it. If you got it from this project's page, it is safe to choose "Run anyway" (Windows) or to open it
-  from right-click, Open (macOS).
+  open it. If you got it from this project's page, it is safe to choose "Run anyway" (Windows). On macOS, see
+  the next section.
+
+### macOS: "Apple could not verify PinkPelican is free of malware"
+
+Because the app isn't signed or notarised yet, macOS blocks it the first time. **Click "Done", not "Move to
+Trash"**, then use either fix below. You only need to do this once.
+
+**Fix 1: Terminal (most reliable).** Open Terminal, go to the folder where you extracted the app, and run:
+
+```bash
+xattr -dr com.apple.quarantine ./PinkPelican
+chmod +x ./PinkPelican
+./PinkPelican
+```
+
+**Fix 2: System Settings.**
+1. Try to open the app once, then click **Done**.
+2. Open **System Settings > Privacy & Security** and scroll down to the **Security** section.
+3. Click **Open Anyway** next to the message about PinkPelican, then confirm with your password or Touch ID.
+
+On recent versions of macOS, right-click, Open often no longer gets past this warning, so use one of the fixes above.
 
 ### Settings
 
